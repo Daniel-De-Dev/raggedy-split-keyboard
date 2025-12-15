@@ -1,0 +1,17 @@
+# Rust
+target/
+*.bin
+*.elf
+*.hex
+*.uf2
+
+# OS
+.DS_Store
+
+# Nix / Dev Environment
+.rustup/
+.cargo/
+export-esp.sh
+result
+.direnv/
+.envrc
