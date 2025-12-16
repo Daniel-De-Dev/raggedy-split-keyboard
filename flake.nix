@@ -1,12 +1,24 @@
 {
   description = "RMK ESP32-S3 Rust dev shell";
 
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    treefmt-nix = {
+      url = "github:numtide/treefmt-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
 
-  outputs = { nixpkgs, ... }:
+  outputs =
+    inputs@{ nixpkgs, ... }:
     let
       system = "x86_64-linux";
       pkgs = import nixpkgs { inherit system; };
+
+      treefmt = import ./nix/treefmt {
+        inherit inputs;
+        supportedSystems = [ system ];
+      };
 
       rmkitVersion = "0.0.20-c3679c5";
       rmkit = pkgs.rustPlatform.buildRustPackage {
@@ -23,7 +35,8 @@
         cargoHash = "sha256-YHQLRaeIG2kp1NoRB1iZf4xtbNs+mHj0yritIeDLnEA=";
       };
     in
-    {
+    treefmt
+    // {
       devShells.${system}.default = pkgs.mkShell {
         packages = with pkgs; [
           # ESP Xtensa toolchain installer/selector
@@ -73,4 +86,3 @@
       };
     };
 }
-

@@ -1,10 +1,12 @@
-# RMK 
+# RMK
 
 RMK is a feature-rich and easy-to-use keyboard firmware.
 
 ## Use the template
 
-To run this firmware, you should have latest Rust installed. The full instruction of installing esp Rust toolchain can be found [here](https://docs.esp-rs.org/book/installation/index.html).
+To run this firmware, you should have latest Rust installed. The full
+instruction of installing esp Rust toolchain can be found
+[here](https://docs.esp-rs.org/book/installation/index.html).
 
 [`espflash`](https://github.com/esp-rs/espflash) should also be installed:
 
@@ -12,7 +14,8 @@ To run this firmware, you should have latest Rust installed. The full instructio
 cargo install cargo-espflash espflash
 ```
 
-After having everything installed, use the following command to run the split central:
+After having everything installed, use the following command to run the split
+central:
 
 ```
 cargo run --release --bin central
@@ -56,14 +59,16 @@ Error: espflash::connection_failed
   ╰─▶ Serial port not found
 ```
 
-You should to identify which serial port are connected to your esp board, and use `--port` to specify the used serial port:
+You should to identify which serial port are connected to your esp board, and
+use `--port` to specify the used serial port:
 
 ```
 # Suppose that the esp board are connected to /dev/cu.usbmodem211401
 cargo run --release --bin central -- --port /dev/cu.usbmodem211401
 ```
 
-If you want to get some insight of segments of your binary, [`espsegs`](https://github.com/bjoernQ/espsegs) would help:
+If you want to get some insight of segments of your binary,
+[`espsegs`](https://github.com/bjoernQ/espsegs) would help:
 
 ```
 # Install it first
